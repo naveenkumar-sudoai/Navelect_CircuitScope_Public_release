@@ -6,6 +6,7 @@
 
 - Binary: [linux-x86_64/circuitscope](linux-x86_64/circuitscope)
 - Checksums: [linux-x86_64/SHA256SUMS](linux-x86_64/SHA256SUMS)
+- Thermal user guide: [THERMAL_GUIDE.md](../../THERMAL_GUIDE.md)
 
 ## What is in this release
 

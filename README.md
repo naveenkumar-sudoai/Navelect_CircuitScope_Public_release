@@ -22,6 +22,7 @@ CircuitScope releases. The first public release is **v0.1.0 for Linux x86_64**
 - [Release notes](releases/v0.1.0/README.md)
 - [GitHub Release v0.1.0](https://github.com/naveenkumar-sudoai/Navelect_CircuitScope_Public_release/releases/tag/v0.1.0)
 - [SHA-256 checksums](releases/v0.1.0/linux-x86_64/SHA256SUMS)
+- [Thermal quick guide](THERMAL_GUIDE.md)
 
 ### Download and run
 
@@ -50,6 +51,22 @@ sha256sum --check SHA256SUMS
 The checksum line names `circuitscope`, so run that command from the directory
 containing both the binary and `SHA256SUMS` (or place both in the same directory
 after downloading from the GitHub Release page).
+
+## Thermal quick start
+
+1. Open a KiCad project, then choose **Analyze → Thermal**.
+2. Keep the default **Layered board** solver; set ambient and convection.
+3. Enter a power in watts for at least one enabled component. Select that
+   component if you want to enter optional θJA/θJC/TjMax and a heat side.
+4. Press **Solve thermal**.
+5. Read the SOLVED summary and 3D heat overlay. The **3D heat layer** selector
+   switches copper layers; **Show temperature overlay** hides/shows the map.
+6. Fill **Scenario & AI brief**, click **AI template**, let an external AI fill
+   the JSON, then use **Load scenario**. Loaded powers populate the manual
+   fields and the review panel lists the live inputs.
+
+Read the full [Thermal quick guide](THERMAL_GUIDE.md) for the AI scenario rules,
+review fields, units and limitations.
 
 ## Platform and runtime notes
 
