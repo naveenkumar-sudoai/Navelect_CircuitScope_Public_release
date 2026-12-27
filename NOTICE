@@ -1,0 +1,12 @@
+Navelect CircuitScope
+Copyright 2026 Navelect
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+Bundled fonts:
+  Inter (SIL Open Font License 1.1)
+  JetBrains Mono (SIL Open Font License 1.1)
+License texts are stored beside the font files in crates/cs-app/assets/fonts.
+
+Optional external tools are not bundled and remain under their own licenses:
+  KiCad CLI, Gmsh, OpenCASCADE DRAWEXE, Poppler pdftotext, FastHenry and KiTherm.

@@ -1,0 +1,4 @@
+* text=auto
+releases/**/circuitscope binary
+*.tar.gz binary
+*.zip binary
