@@ -8,29 +8,31 @@ Official compiled binary releases of **Navelect CircuitScope**.
 
 This repository is the authoritative publishing location for compiled
 CircuitScope releases. The first public release was **v0.1.0 for Linux x86_64**
-(2026-12-27). The latest release is **v0.2.0 for Linux x86_64**, adding the
-switch-node layout-risk workspace, 3D risk field/animation and the AI switching
-scenario.
+(2026-12-27). The latest release is **v0.3.0 for Linux x86_64**, adding the
+Power Integrity multi-net/true-transient workspace, all-net switching
+screening, optional openEMS full-wave extraction and vendor-SPICE
+switching-load profiles.
 
-## Latest release: v0.2.0
+## Latest release: v0.3.0
 
 | Platform | Status | Download |
 |---|---|---|
-| Linux x86_64 | Available | [circuitscope](releases/v0.2.0/linux-x86_64/circuitscope) |
+| Linux x86_64 | Available | [circuitscope](releases/v0.3.0/linux-x86_64/circuitscope) |
 | Linux ARM64 | Not built | — |
 | Windows x86_64 | Not built or verified | — |
 | macOS | Not built or verified | — |
 
-- [Release notes](releases/v0.2.0/README.md)
-- [GitHub Release v0.2.0](https://github.com/naveenkumar-sudoai/Navelect_CircuitScope_Public_release/releases/tag/v0.2.0)
-- [SHA-256 checksums](releases/v0.2.0/linux-x86_64/SHA256SUMS)
+- [Release notes](releases/v0.3.0/README.md)
+- [GitHub Release v0.3.0](https://github.com/naveenkumar-sudoai/Navelect_CircuitScope_Public_release/releases/tag/v0.3.0)
+- [SHA-256 checksums](releases/v0.3.0/linux-x86_64/SHA256SUMS)
+- [Power Integrity quick guide](POWER_INTEGRITY_GUIDE.md)
 - [Thermal quick guide](THERMAL_GUIDE.md)
 - [Switching layout-risk quick guide](SWITCHING_GUIDE.md)
 
 ### Download and run
 
 ```bash
-curl -LO https://raw.githubusercontent.com/naveenkumar-sudoai/Navelect_CircuitScope_Public_release/main/releases/v0.2.0/linux-x86_64/circuitscope
+curl -LO https://raw.githubusercontent.com/naveenkumar-sudoai/Navelect_CircuitScope_Public_release/main/releases/v0.3.0/linux-x86_64/circuitscope
 chmod +x circuitscope
 ./circuitscope /path/to/project.kicad_pro
 ```
@@ -47,7 +49,7 @@ project directly.
 Verify the download with:
 
 ```bash
-cd releases/v0.2.0/linux-x86_64
+cd releases/v0.3.0/linux-x86_64
 sha256sum --check SHA256SUMS
 ```
 
@@ -65,7 +67,10 @@ after downloading from the GitHub Release page).
 5. The panel lists each nearby victim's spacing, overlap, mutual C/L and
    estimated glitch; the 3D view shows the
    violet/orange risk field with animated flow pulses.
-6. Use **AI switching scenario**:
+6. Use **Screen all routed nets as aggressors** for first-order worst-case
+   screening, or the optional openEMS full-wave path for outer-layer S11/S21
+   and NF2FF output (requires an external openEMS/CSXCAD Python environment).
+7. Use **AI switching scenario**:
    fill the brief, click **AI template**, let an external AI fill or ask for
    missing switching details, and click **Load scenario**. The loader checks
    the board fingerprint and required values, then runs the estimate.
@@ -73,6 +78,26 @@ after downloading from the GitHub Release page).
 Read the full [Switching layout-risk quick guide](SWITCHING_GUIDE.md) for the
 model formulas, AI scenario rules, units and limitations. The field is a
 first-order layout risk visual, not EMI compliance or a full-wave field solve.
+
+## Power Integrity quick start
+
+1. Open a KiCad project and choose **Analyze → Power Integrity**.
+2. Click **Solve all power nets**. The default panel puts the solve action,
+   overlay map controls and worst voltage points first; **Scenario & AI brief**,
+   **Advanced settings** and **Transient settings** are collapsed.
+3. Hover colored copper for a cursor tooltip with absolute voltage and drop.
+   The status bar repeats the values; traces, pads, vias and pours are supported.
+4. For transient work, enable and open **Transient settings**, set source R/L,
+   the load current points/pulse, capacitors and optional AC/skin frequency, then
+   run the transient. The voltage overlay reads true solved frames.
+5. Optional **Vendor SPICE switch** under a load can run a VDMOS/subcircuit
+   low-side switch or a `vdd gnd` wrapper through ngspice and feed its generated
+   current profile into the transient. The board solve remains linear.
+6. Use **Scenario & AI brief** to export or load the PI JSON scenario.
+
+Read the full [Power Integrity guide](POWER_INTEGRITY_GUIDE.md) for the copper
+R/L/C estimates, ground-return model, transient/grid controls, vendor-SPICE
+fields and limits. The current-density overlay remains steady.
 
 ## Thermal quick start
 
@@ -91,12 +116,14 @@ review fields, units and limitations.
 
 ## AI scenario templates
 
-Both analysis workspaces export a board-aware JSON template that an external
+Three analysis workspaces export a board-aware JSON template that an external
 AI can fill:
 
 - **Thermal** — component powers, optional θ/TjMax, cooling and evidence.
 - **Switching layout risk** — switch-node net/layer, electrical/edge values,
   victim termination/search/grid assumptions and evidence.
+- **Power Integrity** — multi-net sources/loads/capacitors, ground return,
+  transient current profiles, AC/skin and optional vendor-SPICE switch fields.
 
 The templates contain the imported board context, a structural board
 fingerprint and explicit AI instructions. They are data-only: CircuitScope
@@ -104,8 +131,10 @@ never calls an AI provider, embeds datasheets or executes instructions from a
 file. A board-mismatched file is refused. The AI is asked to request unknown
 switching details, datasheet facts or KiCad files rather than guess.
 
-## Previous release
+## Previous releases
 
+- [v0.2.0 release notes](releases/v0.2.0/README.md) — switch-node layout risk,
+  3D risk field/animation, AI switching scenario and the thermal workspace.
 - [v0.1.0 release notes](releases/v0.1.0/README.md) — first public Linux x86_64
   binary; thermal, signal integrity, power, current-distribution and
   FastHenry/RLC switching-loop workspace.
@@ -131,8 +160,11 @@ programs that are **not bundled**:
 - `pdftotext` for local PDF datasheet text
 - FastHenry for the switching-loop workflow
 - KiTherm/Gmsh/solver stack for the optional higher-fidelity thermal run
+- openEMS/CSXCAD Python environment for optional full-wave extraction
+- `ngspice` for optional vendor-SPICE switching-load profiles
 
-The switching layout-risk estimate itself needs none of those external tools.
+The switching layout-risk estimate and basic Power Integrity DC solve need none
+of those external tools; vendor-SPICE PI transients require `ngspice`.
 
 Public builds are unsigned. Verify the checksum before running a build. The
 Apache-2.0 license applies to CircuitScope itself; optional external tools and
