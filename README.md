@@ -8,23 +8,22 @@ Official compiled binary releases of **Navelect CircuitScope**.
 
 This repository is the authoritative publishing location for compiled
 CircuitScope releases. The first public release was **v0.1.0 for Linux x86_64**
-(2026-12-27). The latest release is **v0.3.0 for Linux x86_64**, adding the
-Power Integrity multi-net/true-transient workspace, all-net switching
-screening, optional openEMS full-wave extraction and vendor-SPICE
-switching-load profiles.
+(2026-12-27). The latest release is **v0.3.1 for Linux x86_64**, adding a
+high-intensity translucent 3D thermal overlay that keeps board detail visible,
+plus a pointer temperature tooltip in the 2D and 3D thermal views.
 
-## Latest release: v0.3.0
+## Latest release: v0.3.1
 
 | Platform | Status | Download |
 |---|---|---|
-| Linux x86_64 | Available | [circuitscope](releases/v0.3.0/linux-x86_64/circuitscope) |
+| Linux x86_64 | Available | [circuitscope](releases/v0.3.1/linux-x86_64/circuitscope) |
 | Linux ARM64 | Not built | — |
 | Windows x86_64 | Not built or verified | — |
 | macOS | Not built or verified | — |
 
-- [Release notes](releases/v0.3.0/README.md)
-- [GitHub Release v0.3.0](https://github.com/naveenkumar-sudoai/Navelect_CircuitScope_Public_release/releases/tag/v0.3.0)
-- [SHA-256 checksums](releases/v0.3.0/linux-x86_64/SHA256SUMS)
+- [Release notes](releases/v0.3.1/README.md)
+- [GitHub Release v0.3.1](https://github.com/naveenkumar-sudoai/Navelect_CircuitScope_Public_release/releases/tag/v0.3.1)
+- [SHA-256 checksums](releases/v0.3.1/linux-x86_64/SHA256SUMS)
 - [Power Integrity quick guide](POWER_INTEGRITY_GUIDE.md)
 - [Thermal quick guide](THERMAL_GUIDE.md)
 - [Switching layout-risk quick guide](SWITCHING_GUIDE.md)
@@ -32,7 +31,7 @@ switching-load profiles.
 ### Download and run
 
 ```bash
-curl -LO https://raw.githubusercontent.com/naveenkumar-sudoai/Navelect_CircuitScope_Public_release/main/releases/v0.3.0/linux-x86_64/circuitscope
+curl -LO https://raw.githubusercontent.com/naveenkumar-sudoai/Navelect_CircuitScope_Public_release/main/releases/v0.3.1/linux-x86_64/circuitscope
 chmod +x circuitscope
 ./circuitscope /path/to/project.kicad_pro
 ```
@@ -49,7 +48,7 @@ project directly.
 Verify the download with:
 
 ```bash
-cd releases/v0.3.0/linux-x86_64
+cd releases/v0.3.1/linux-x86_64
 sha256sum --check SHA256SUMS
 ```
 
@@ -108,7 +107,9 @@ fields and limits. The current-density overlay remains steady.
 4. Press **Solve thermal**.
 5. Read the SOLVED summary and 3D heat overlay. The **3D heat layer** selector
    switches copper layers; **Show temperature overlay** hides/shows the map.
-6. Fill **Scenario & AI brief**, click **AI template**, let an external AI fill
+6. Hover an active thermal cell in 2D or 3D for a pointer tooltip with the
+   layer name and temperature. Projected 3D reads are marked.
+7. Fill **Scenario & AI brief**, click **AI template**, let an external AI fill
    the JSON, then use **Load scenario**.
 
 Read the full [Thermal quick guide](THERMAL_GUIDE.md) for the AI scenario rules,
@@ -133,6 +134,9 @@ switching details, datasheet facts or KiCad files rather than guess.
 
 ## Previous releases
 
+- [v0.3.0 release notes](releases/v0.3.0/README.md) — Power Integrity
+  multi-net/true-transient workspace, all-net switching screening, optional
+  openEMS full-wave extraction and vendor-SPICE switching-load profiles.
 - [v0.2.0 release notes](releases/v0.2.0/README.md) — switch-node layout risk,
   3D risk field/animation, AI switching scenario and the thermal workspace.
 - [v0.1.0 release notes](releases/v0.1.0/README.md) — first public Linux x86_64

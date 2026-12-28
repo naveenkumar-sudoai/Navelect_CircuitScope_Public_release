@@ -4,6 +4,8 @@ CircuitScope's Thermal workspace is a **manual steady-state board thermal bench*
 
 It is **not** a CFD simulation or a package/case sign-off model. Junction temperatures are estimates only when you supply θJA or θJC. The app never invents missing thermal data.
 
+![SGP40 3D thermal overlay over normal board and component materials](images/thermal_overlay.png)
+
 ## 1. Open the Thermal workspace
 
 1. Open a `.kicad_pro`, `.kicad_pcb` or a KiCad project folder.
@@ -57,10 +59,13 @@ Press **Solve thermal**. The solve runs in the background; the panel shows elaps
 After it finishes:
 
 - The **SOLVED** summary shows top/displayed-layer temperatures, totals, iterations and residual.
-- The 3D view shows the smooth temperature field for the chosen **3D heat layer**, plus a global °C legend, hotspot marker and per-component heat shading.
+- The 3D view shows a high-intensity translucent thermal field for the chosen **3D heat layer**, plus a global °C legend and hotspot marker. Normal copper/pads/silkscreen and component bodies remain visible underneath. The full cool-to-hot palette is retained, while the field's transparency still keeps board detail readable.
 - **Show temperature overlay** controls the 3D field. It can be toggled without re-solving.
-- While the overlay is active, board copper/pads/silkscreen are suppressed and the heat map is shown; component bodies remain on top with heat-shaded colours. Turn the overlay off to inspect the normal board details.
+- The heat field is drawn over the complete 3D scene, including component bodies; the overlay stays translucent from the cool violet end through the hot yellow end. Turn the overlay off to inspect the un-tinted board.
 - **The 3D heat layer** selector changes the displayed layer. An inner/opposite-side layer is labelled **projected**; it is a projection of real layer data, not a separate fake field.
+- Hover over an active cell in **2D or 3D** to show a floating tooltip with the layer name and temperature. Projected 3D reads include **(projected)**.
+
+![Thermal hover tooltip over the 3D board](images/thermal_overlay_tooltip.png)
 - The 2D view follows the visible Top/Bottom side and has its own per-layer legend.
 - **Clear result** removes the solved result while keeping the inputs.
 - The status-bar cursor readout reports the temperature under the pointer when available.
